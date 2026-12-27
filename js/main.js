@@ -1,10 +1,10 @@
-// Thème clair/sombre et langue FR/EN. Le français est dans le HTML,
-// l'anglais dans les attributs data-en (texte) et data-en-label (aria-label).
+// Light/dark theme and FR/EN language. French lives in the HTML,
+// English in the data-en (text) and data-en-label (aria-label) attributes.
 const root = document.documentElement;
 
 const store = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
-  set(key, value) { try { localStorage.setItem(key, value); } catch { /* stockage indisponible */ } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch { /* storage unavailable */ } },
 };
 
 function setTheme(theme) {

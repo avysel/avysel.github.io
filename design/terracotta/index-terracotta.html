@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500&display=swap">
     <style>
-/* ---------- Couleurs et bases ---------- */
+/* ---------- Colors and base styles ---------- */
 :root {
   color-scheme: light;
   --bg: #ffffff;
@@ -72,14 +72,14 @@ article > p { color: var(--soft); }
 .skip { position: absolute; left: 16px; top: -60px; padding: 10px 16px; background: var(--accent); color: var(--on-accent); }
 .skip:focus { top: 12px; z-index: 2; }
 
-/* ---------- La fiche : un coin coupé, replié ---------- */
+/* ---------- Card with a folded corner ---------- */
 .card, .profile, .period, .avatar { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
 .card { position: relative; background: var(--card); }
 .card::after { content: ""; position: absolute; top: 0; right: 0; width: var(--cut); height: var(--cut); background: var(--fold); clip-path: polygon(0 0, 100% 100%, 0 100%); }
 .project { transition: background .2s; }
 .project:hover::after { background: var(--accent); }
 
-/* ---------- Boutons ---------- */
+/* ---------- Buttons ---------- */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
 .btn { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--fold); text-decoration-thickness: 2px; text-underline-offset: 7px; }
 .btn:hover { text-decoration-color: var(--accent); }
@@ -87,7 +87,7 @@ article > p { color: var(--soft); }
 .btn-primary:hover { color: var(--on-accent); background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
 .btn-primary:focus-visible { outline-color: var(--on-accent); outline-offset: -5px; }
 
-/* ---------- En-tête et pied de page ---------- */
+/* ---------- Header and footer ---------- */
 .site-header { position: relative; z-index: 1; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; padding-top: 12px; padding-bottom: 12px; }
 .logo { margin-right: auto; padding: 8px 0; font: 500 17px "JetBrains Mono", ui-monospace, monospace; text-decoration: none; }
@@ -102,14 +102,14 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-u
 .site-footer .bar { justify-content: space-between; }
 .site-footer a { padding: 10px 0; color: var(--ink); text-underline-offset: 4px; }
 
-/* ---------- Accueil : deux côtés, séparés par une diagonale ---------- */
+/* ---------- Hero: two sides split by a diagonal ---------- */
 main { overflow-x: clip; }
 .hero { position: relative; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 0 110px; padding-top: 0; padding-bottom: 60px; }
 .hero-text { padding: 56px 0 60px; }
 .eyebrow { margin-bottom: 14px; color: var(--accent); font-size: 14px; }
 .intro { max-width: 540px; margin: 18px 0 26px; font-size: 18px; color: var(--soft); }
 .profile { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 48px 0; clip-path: none; }
-/* le fond du côté droit file jusqu'au bord de l'écran */
+/* the right side background runs to the edge of the screen */
 .profile::before { content: ""; position: absolute; z-index: -1; top: -70px; bottom: 0; left: -95px; width: 100vw; background: var(--tint); clip-path: polygon(70px 0, 100% 0, 100% 100%, 0 100%); }
 .hero { z-index: 0; }
 .avatar { --cut: 16px; display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 20px; background: var(--accent); color: var(--on-accent); font-size: 21px; font-weight: 500; }
@@ -120,7 +120,7 @@ main { overflow-x: clip; }
 .stack li { padding: 20px 26px 22px; }
 .stack strong { display: block; margin-bottom: 3px; font-size: 19px; font-weight: 500; line-height: 1.3; }
 
-/* ---------- Textes en colonnes ---------- */
+/* ---------- Text columns ---------- */
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 72px; }
 .grid-2 h3 { font-size: 20px; margin: 2px 0 8px; }
 .split { display: grid; grid-template-columns: 1fr 1.7fr; gap: 28px 72px; }
@@ -131,9 +131,9 @@ main { overflow-x: clip; }
 .contact > div:first-child { flex: 1 1 480px; }
 .contact .lead { max-width: 620px; margin-bottom: 0; }
 
-/* ---------- Parcours : couloirs verticaux ----------
-   Colonnes : années | cadre | delivery | blockchain | IA
-   Lignes   : titres | 2003 | 2008 | 2012 | 2018 | 2021 | 2023 | 2025 → aujourd'hui */
+/* ---------- Path: vertical swim lanes ----------
+   Columns: years | context | delivery | blockchain | AI
+   Rows:    titles | 2003 | 2008 | 2012 | 2018 | 2021 | 2023 | 2025 → today */
 .lanes {
   --cut: 18px;
   display: grid;
@@ -152,7 +152,7 @@ main { overflow-x: clip; }
 .lane-ai { grid-column: 5; }
 .lanes { position: relative; z-index: 0; }
 
-/* Chaque année trace aussi le repère horizontal qui traverse les couloirs */
+/* Each year also draws the horizontal guide across the lanes */
 .year { position: relative; grid-column: 1 / 6; margin-top: -10px; font: 13px/20px "JetBrains Mono", ui-monospace, monospace; color: var(--soft); }
 .year:not(.today)::after { content: ""; position: absolute; left: 44px; right: 0; top: 10px; border-top: 1px dashed var(--line); }
 .y2003 { grid-row: 2; }
@@ -182,7 +182,7 @@ main { overflow-x: clip; }
 .p-freelance, .p-lead, .p-chain { margin-bottom: 0; }
 .p-ai { margin-bottom: 52px; }
 
-/* ---------- Projets ---------- */
+/* ---------- Projects ---------- */
 .projects-main, .projects { display: grid; gap: 18px; }
 .projects-main { grid-template-columns: repeat(2, 1fr); margin-bottom: 18px; }
 .projects { grid-template-columns: repeat(3, 1fr); }
@@ -195,7 +195,7 @@ main { overflow-x: clip; }
 .links a { padding: 7px 0; font-size: 15.5px; font-weight: 500; color: var(--accent); text-decoration: underline; text-decoration-color: var(--fold); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .links a:hover { text-decoration-color: var(--accent); }
 
-/* ---------- Tablette et téléphone ---------- */
+/* ---------- Tablet and mobile ---------- */
 @media (max-width: 1000px) {
   .projects { grid-template-columns: repeat(2, 1fr); }
   .hero { gap: 0 90px; }
@@ -209,7 +209,7 @@ main { overflow-x: clip; }
   .profile::before { top: 0; left: -28px; clip-path: polygon(0 34px, 100% 0, 100% 100%, 0 100%); }
   .stack { margin-top: 28px; }
 
-  /* Mêmes blocs, mêmes textes : les couloirs défilent de côté si la place manque */
+  /* Same blocks, same text: the lanes scroll sideways when space runs out */
   .lanes {
     grid-template-columns: 46px minmax(108px, .75fr) minmax(170px, 1.2fr) minmax(156px, 1.1fr) minmax(140px, 1fr);
     column-gap: 6px;
