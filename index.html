@@ -1,252 +1,268 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="fr" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex">
-  <title>·</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alexandre Vanryssel · Tech Lead</title>
+  <meta name="description" content="Tech Lead freelance, spécialisé en Java et Spring Boot. Je conçois des applications, j’encadre des équipes et j’accompagne les projets jusqu’en production. Je travaille aussi sur la blockchain et l’IA.">
+  <link rel="canonical" href="https://avysel.com/">
+  <meta property="og:title" content="Alexandre Vanryssel · Tech Lead">
+  <meta property="og:description" content="Tech Lead freelance, spécialisé en Java et Spring Boot. Je conçois des applications, j’encadre des équipes et j’accompagne les projets jusqu’en production. Je travaille aussi sur la blockchain et l’IA.">
+  <meta property="og:url" content="https://avysel.com/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;800&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html, body {
-      height: 100%;
-      overflow: hidden;
-    }
-
-    body {
-      font-family: 'Syne', system-ui, sans-serif;
-      background: #0a0a12;
-      color: #fff;
-      cursor: default;
-    }
-
-    .canvas {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-    }
-
-    /* Animated aurora mesh */
-    .aurora {
-      position: absolute;
-      inset: -50%;
-      width: 200%;
-      height: 200%;
-      background:
-        radial-gradient(ellipse 80% 60% at 20% 40%, rgba(99, 102, 241, 0.45) 0%, transparent 55%),
-        radial-gradient(ellipse 70% 50% at 80% 20%, rgba(139, 92, 246, 0.4) 0%, transparent 50%),
-        radial-gradient(ellipse 60% 70% at 60% 80%, rgba(6, 182, 212, 0.35) 0%, transparent 55%),
-        radial-gradient(ellipse 50% 40% at 10% 90%, rgba(236, 72, 153, 0.3) 0%, transparent 50%),
-        radial-gradient(ellipse 40% 50% at 90% 70%, rgba(245, 158, 11, 0.25) 0%, transparent 45%);
-      animation: drift 18s ease-in-out infinite alternate;
-      filter: blur(40px);
-    }
-
-    @keyframes drift {
-      0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
-      33%  { transform: translate(3%, -2%) rotate(2deg) scale(1.05); }
-      66%  { transform: translate(-2%, 3%) rotate(-1deg) scale(0.98); }
-      100% { transform: translate(1%, 1%) rotate(1deg) scale(1.02); }
-    }
-
-    /* Floating glass prisms */
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      mix-blend-mode: screen;
-      animation: float var(--dur, 12s) ease-in-out infinite;
-      animation-delay: var(--delay, 0s);
-    }
-
-    .orb--1 {
-      width: 320px;
-      height: 320px;
-      top: 15%;
-      left: 10%;
-      background: radial-gradient(circle at 30% 30%, rgba(129, 140, 248, 0.6), rgba(99, 102, 241, 0.1) 70%);
-      --dur: 14s;
-      --delay: 0s;
-    }
-
-    .orb--2 {
-      width: 240px;
-      height: 240px;
-      top: 55%;
-      right: 15%;
-      background: radial-gradient(circle at 40% 40%, rgba(167, 139, 250, 0.55), rgba(139, 92, 246, 0.08) 70%);
-      --dur: 11s;
-      --delay: -3s;
-    }
-
-    .orb--3 {
-      width: 180px;
-      height: 180px;
-      bottom: 20%;
-      left: 35%;
-      background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.5), rgba(6, 182, 212, 0.06) 70%);
-      --dur: 16s;
-      --delay: -7s;
-    }
-
-    .orb--4 {
-      width: 120px;
-      height: 120px;
-      top: 25%;
-      right: 30%;
-      background: radial-gradient(circle at 50% 50%, rgba(251, 113, 133, 0.45), transparent 70%);
-      --dur: 9s;
-      --delay: -2s;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      25%       { transform: translate(20px, -30px) scale(1.05); }
-      50%       { transform: translate(-15px, 20px) scale(0.95); }
-      75%       { transform: translate(25px, 15px) scale(1.02); }
-    }
-
-    /* Geometric ring */
-    .ring {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: min(70vmin, 420px);
-      height: min(70vmin, 420px);
-      transform: translate(-50%, -50%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 50%;
-      animation: spin 40s linear infinite;
-    }
-
-    .ring::before,
-    .ring::after {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      border-radius: 50%;
-      border: 1px solid transparent;
-    }
-
-    .ring::before {
-      inset: 12%;
-      border-top-color: rgba(129, 140, 248, 0.5);
-      border-right-color: rgba(6, 182, 212, 0.3);
-      animation: spin 25s linear infinite reverse;
-    }
-
-    .ring::after {
-      inset: 24%;
-      border-bottom-color: rgba(167, 139, 250, 0.4);
-      border-left-color: rgba(236, 72, 153, 0.25);
-      animation: spin 18s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Center glyph */
-    .center {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .glyph {
-      font-size: clamp(3rem, 12vw, 6rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      background: linear-gradient(
-        135deg,
-        #c7d2fe 0%,
-        #a5b4fc 25%,
-        #67e8f9 50%,
-        #c4b5fd 75%,
-        #fda4af 100%
-      );
-      background-size: 200% 200%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmer 6s ease-in-out infinite;
-      filter: drop-shadow(0 0 40px rgba(129, 140, 248, 0.4));
-    }
-
-    @keyframes shimmer {
-      0%, 100% { background-position: 0% 50%; }
-      50%       { background-position: 100% 50%; }
-    }
-
-    /* Film grain */
-    .grain {
-      position: fixed;
-      inset: 0;
-      opacity: 0.04;
-      pointer-events: none;
-      z-index: 10;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 128px 128px;
-    }
-
-    /* Mouse-reactive spotlight */
-    .spotlight {
-      position: fixed;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, transparent 70%);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 1;
-      transition: opacity 0.3s;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .aurora, .orb, .ring, .ring::before, .ring::after, .glyph {
-        animation: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=terracotta">
+  <script src="js/main.js?v=terracotta" defer></script>
 </head>
-<body>
-  <div class="canvas" aria-hidden="true">
-    <div class="aurora"></div>
-    <div class="orb orb--1"></div>
-    <div class="orb orb--2"></div>
-    <div class="orb orb--3"></div>
-    <div class="orb orb--4"></div>
-    <div class="ring"></div>
-  </div>
+<body id="accueil">
+  <a class="skip" href="#contenu" data-en="Skip to content">Aller au contenu</a>
 
-  <div class="spotlight" id="spotlight"></div>
-  <div class="grain"></div>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="logo" href="#accueil">avysel</a>
+      <nav aria-label="Principale" data-en-label="Main">
+        <a href="#casquettes" data-en="Roles">Casquettes</a>
+        <a href="#parcours" data-en="Path">Parcours</a>
+        <a href="#parole" data-en="Talks">Conférences</a>
+        <a href="#projets" data-en="Projects">Projets</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <button type="button" id="theme" aria-label="Changer de thème" data-en-label="Toggle theme"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5 A8.5 8.5 0 1 1 10 4 A7 7 0 0 0 20 14.5Z"></path></svg></button>
+        <button type="button" id="lang" aria-label="Passer en anglais" data-en-label="Switch to French" data-en="FR">EN</button>
+      </div>
+    </div>
+  </header>
 
-  <main class="center">
-    <div class="glyph" aria-hidden="true">◈</div>
+  <main id="contenu">
+    <section class="container hero">
+      <div class="hero-text">
+        <p class="eyebrow">Tech Lead · Lille</p>
+        <h1>Alexandre Vanryssel</h1>
+        <p class="intro" data-en="Freelance Tech Lead specialising in Java and Spring Boot. I design applications, lead teams and see projects through to production. I also work on blockchain and AI.">Tech Lead freelance, spécialisé en Java et Spring Boot. Je conçois des applications, j’encadre des équipes et j’accompagne les projets jusqu’en production. Je travaille aussi sur la blockchain et l’IA.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/alexandre-vanryssel-89a148b" target="_blank" rel="noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 11 L8 16"></path><path d="M8 8 L8 8.01"></path><path d="M12 16 L12 11"></path><path d="M12 13 C12 10 16 10 16 13 L16 16"></path></svg><span>LinkedIn</span></a>
+          <a class="btn" href="https://github.com/avysel" target="_blank" rel="noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path></svg><span>GitHub</span></a>
+        </div>
+      </div>
+      <aside class="profile">
+        <div class="avatar" aria-hidden="true">AV</div>
+        <dl>
+          <div><dt data-en="Years of experience">Années d’expérience</dt><dd>18+</dd></div>
+          <div><dt data-en="Current role">Rôle actuel</dt><dd data-en="Tech Lead / Solution Architect">Tech Lead / Architecte solution</dd></div>
+          <div><dt data-en="Focus">Terrains</dt><dd data-en="Java, blockchain, AI">Java, blockchain, IA</dd></div>
+        </dl>
+      </aside>
+      <ul class="stack">
+        <li class="card"><strong>Java / Spring</strong><span class="meta" data-en="Core stack">Socle technique</span></li>
+        <li class="card"><strong>Blockchain</strong><span class="meta">Ethereum · Tezos · Avalanche · Sui</span></li>
+        <li class="card"><strong data-en="AI">IA</strong><span class="meta">RAG · GraphRAG</span></li>
+      </ul>
+    </section>
+
+    <section id="casquettes" class="band"><div class="container">
+      <h2 data-en="Two hats">Deux casquettes</h2>
+      <p class="lead" data-en="A developer first, then a technical lead. I do the work, and I organise the work.">Développeur à la base, puis lead technique. J’agis, et j’organise l’action.</p>
+      <div class="grid-2">
+        <article>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path><path d="M13.5 5 L10.5 19"></path></svg>
+          <p class="meta" data-en="Engineering">Technique</p>
+          <h3 data-en="Design and test">Concevoir et éprouver</h3>
+          <p data-en="Architecture, APIs, smart contracts, observability. I like to dig into a topic, build a prototype, then make it usable by a team.">Architecture, API, smart contracts, observabilité. J’aime creuser un sujet, monter un prototype, puis le rendre utilisable par une équipe.</p>
+        </article>
+        <article>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 19 C2.5 15 5.5 13.5 9 13.5 C12.5 13.5 15.5 15 15.5 19"></path><path d="M15.5 4.8 A3.5 3.5 0 0 1 15.5 11.2"></path><path d="M18 14 C20.3 14.8 21.5 16.5 21.5 19"></path></svg>
+          <p class="meta" data-en="Team">Équipe</p>
+          <h3 data-en="Move the group forward">Faire avancer le collectif</h3>
+          <p data-en="Team leadership, hiring, onboarding, cross-cutting practices. The goal stays the same: ship something solid without losing people along the way.">Animation d’équipe, recrutement, onboarding, politiques transverses. Le but reste le même : livrer quelque chose de solide, sans perdre les gens en route.</p>
+        </article>
+      </div>
+    </div></section>
+
+    <section id="parcours"><div class="container">
+      <h2 data-en="Path">Parcours</h2>
+      <p class="lead" data-en="A few steps that shaped the way I work.">Quelques étapes qui ont façonné la façon dont je travaille.</p>
+      <!-- Couloirs : une colonne par domaine, une ligne par date clé -->
+      <div class="lanes" tabindex="0">
+        <div class="lane lane-frame"><span data-en="Context">Cadre</span></div>
+        <div class="lane lane-delivery"><span>Delivery</span></div>
+        <div class="lane lane-chain"><span>Blockchain</span></div>
+        <div class="lane lane-ai"><span data-en="AI">IA</span></div>
+        <span class="year y2003">2003</span>
+        <span class="year y2008">2008</span>
+        <span class="year y2012">2012</span>
+        <span class="year y2018">2018</span>
+        <span class="year y2021">2021</span>
+        <span class="year y2023">2023</span>
+        <span class="year y2025">2025</span>
+        <span class="year today" data-en="Today">Aujourd’hui</span>
+        <article class="period p-studies">
+          <h3 data-en="Studies">Études</h3>
+          <div class="period-details">
+            <p class="period-date">2003 – 2008</p>
+          </div>
+        </article>
+        <article class="period p-esn">
+          <h3>ESN</h3>
+          <div class="period-details">
+            <p class="period-date">2008 – 2024</p>
+          </div>
+        </article>
+        <article class="period p-freelance">
+          <h3>Freelance</h3>
+          <div class="period-details">
+            <p class="period-date" data-en="since 2025">depuis 2025</p>
+          </div>
+        </article>
+        <article class="period p-java">
+          <h3 data-en="Java foundations">Les bases Java</h3>
+          <div class="period-details">
+            <p class="period-date">2003 – 2012</p>
+            <p data-en="Two-year computing degree, engineering degree in computer science and statistics, then Java development.">DUT informatique, diplôme d’ingénieur en informatique et statistique, puis développement Java.</p>
+          </div>
+        </article>
+        <article class="period p-design">
+          <h3 data-en="Design, mobile and Scrum">Conception, mobile et Scrum</h3>
+          <div class="period-details">
+            <p class="period-date">2012 – 2021</p>
+            <p data-en="Technical project lead on Java work, then iOS and Android apps. After that: tokenisation, mobile payment, strong authentication and APIs. Scrum Master: team facilitation, Scrum and Kanban.">Chef de projet technique sur du Java, puis applications mobiles iOS et Android. Ensuite tokenisation, paiement mobile, authentification forte et APIs. Scrum Master : animation d’équipes, Scrum et Kanban.</p>
+          </div>
+        </article>
+        <article class="period p-lead">
+          <h3>Tech Lead</h3>
+          <div class="period-details">
+            <p class="period-date" data-en="2021 – today">2021 – aujourd’hui</p>
+            <p data-en="Technical lead missions: proofs of concept, industrialisation, architecture, quality, security, observability and delivery follow-up.">Missions de lead technique : proofs of concept, industrialisation, architecture, qualité, sécurité, observabilité et suivi de delivery.</p>
+          </div>
+        </article>
+        <article class="period p-chain">
+          <h3>Blockchain</h3>
+          <div class="period-details">
+            <p class="period-date" data-en="2018 – today">2018 – aujourd’hui</p>
+            <p data-en="Navigation in the blockchain world, notably through participation in the Tezos ecosystem in a development team or on open source projects. Also training, watch, talks and PoCs.">Navigation dans le monde de la blockchain, notamment par la participation à l’écosystème Tezos dans une équipe de développement ou sur des projets open source. Mais aussi formations, veilles, talks et PoCs.</p>
+          </div>
+        </article>
+        <article class="period p-ai">
+          <h3 data-en="AI watch">Veille IA</h3>
+          <div class="period-details">
+            <p class="period-date">2023 – 2025</p>
+            <p data-en="RAG, GraphRAG, knowledge graphs and model comparisons.">RAG, GraphRAG, knowledge graphs et comparatifs de modèles.</p>
+          </div>
+        </article>
+      </div>
+    </div></section>
+
+    <section id="parole" class="band"><div class="container split">
+      <div>
+        <h2 data-en="Talks">Conférences</h2>
+      <p class="lead" data-en="Sharing is part of the job. These are the public talks I can document.">Transmettre fait partie du métier. Voici les interventions publiques que je peux documenter.</p>
+      </div>
+      <article class="talk">
+        <p class="meta" data-en="Cloud Nord · September 2022">Cloud Nord · septembre 2022</p>
+        <h3>Hello Wallet, Goodbye Password</h3>
+        <p data-en="Signing in on the web with a wallet and the blockchain, without a password.">S’authentifier sur le web avec un wallet et la blockchain, sans mot de passe.</p>
+        <a class="btn" href="https://fr.linkedin.com/posts/cloud-nord_replay-sauthentifier-%C3%A0-un-site-activity-6988113962781286400-hskM" target="_blank" rel="noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5 L18 12 L7 19Z" fill="currentColor"></path></svg><span data-en="Watch the replay">Voir le replay</span></a>
+      </article>
+    </div></section>
+
+    <section id="projets"><div class="container">
+      <h2 data-en="Projects">Projets</h2>
+      <p class="lead" data-en="Live products, plus a few exploration grounds.">Des produits en ligne, et quelques terrains d’exploration.</p>
+      <div class="projects-main">
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="19" text-anchor="middle" font-size="19" fill="currentColor" stroke="none" font-weight="500">x²</text></svg>
+          <h3>TinyTwo</h3>
+          <p class="meta" data-en="macOS · free">macOS · gratuit</p>
+          <p class="project-text" data-en="The missing ² key on Mac. A shortcut, a palette near the caret, and more characters without changing keyboard layout.">La touche ² qui manque sur Mac. Un raccourci, une palette près du curseur, et d’autres caractères sans changer de disposition clavier.</p>
+          <div class="links">
+            <a href="https://avysel.github.io/tinytwo/" target="_blank" rel="noreferrer" data-en="Visit the site">Voir le site</a>
+            <a href="https://github.com/avysel/tinytwo" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 H14 L19 8 V19 A2 2 0 0 1 17 21 H7 A2 2 0 0 1 5 19 V5 A2 2 0 0 1 7 3Z"></path><path d="M9 12 H15 M9 16 H13"></path></svg>
+          <h3>CV Twist</h3>
+          <p class="meta">Web · JSON Resume</p>
+          <p class="project-text" data-en="Build a CV for free: form or JSON, live preview, PDF export, no account.">Créer un CV gratuitement : formulaire ou JSON, aperçu en direct, export PDF, sans compte.</p>
+          <div class="links">
+            <a href="https://cvtwist.com/" target="_blank" rel="noreferrer" data-en="Visit the site">Voir le site</a>
+          </div>
+        </article>
+      </div>
+      <div class="projects">
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7 V12 L15.5 14"></path></svg>
+          <h3>Instampy</h3>
+          <p class="meta" data-en="SaaS · since 2025">SaaS · depuis 2025</p>
+          <p class="project-text" data-en="B2C digital timestamping and proof-of-existence SaaS. Delivered end to end, with a multi-chain blockchain architecture on Sui and Avalanche.">SaaS B2C d’horodatage numérique et de preuve d’antériorité. Produit livré de bout en bout, avec une architecture blockchain multi-chain sur Sui et Avalanche.</p>
+          <div class="links">
+            <a href="https://www.instampy.fr/" target="_blank" rel="noreferrer" data-en="Visit the site">Voir le site</a>
+          </div>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 C12 3 5.5 10 5.5 14.5 A6.5 6.5 0 0 0 18.5 14.5 C18.5 10 12 3 12 3Z"></path></svg>
+          <h3 data-en="Teztnets faucets">Faucets Teztnets</h3>
+          <p class="meta">Tezos · 2022</p>
+          <p class="project-text" data-en="The first one-click faucet for Tezos testnets. The project was later adopted as the official teztnets faucet.">Premier faucet one-click pour les testnets Tezos. Le projet a ensuite été intégré comme faucet officiel de teztnets.</p>
+          <div class="links">
+            <a href="https://teztnets.com/" target="_blank" rel="noreferrer" data-en="View teztnets">Voir teztnets</a>
+            <a href="https://forum.tezosagora.org/t/tezos-testnet-faucet/4452" target="_blank" rel="noreferrer">Forum</a>
+          </div>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12 L11 15 L20 5"></path><path d="M20 12 A8 8 0 1 1 14 4.5"></path></svg>
+          <h3>Tezocracy</h3>
+          <p class="meta">Tezos · 2023</p>
+          <p class="project-text" data-en="Online voting interface for Tezos bakers, with Ledger connection and governance period tracking.">Interface de vote en ligne pour les bakers Tezos, avec connexion Ledger et suivi des périodes de gouvernance.</p>
+          <div class="links">
+            <a href="https://tezocracy.xyz/" target="_blank" rel="noreferrer" data-en="Visit the site">Voir le site</a>
+            <a href="https://github.com/tezocracy/tezocracy.xyz" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"></circle><path d="M11.5 11.5 L20 3 M16 7 L19 10"></path></svg>
+          <h3>Keyblock</h3>
+          <p class="meta">PoC · INEAT</p>
+          <p class="project-text" data-en="Decentralised SSO: a wallet, Keycloak, and a session carried by a smart contract.">SSO décentralisé : un wallet, Keycloak, et une session portée par un smart contract.</p>
+          <div class="links">
+            <a href="https://github.com/ineat/keyblock" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6 C9 4 6 4 3 5 V18 C6 17 9 17 12 19 C15 17 18 17 21 18 V5 C18 4 15 4 12 6Z M12 6 V19"></path></svg>
+          <h3 data-en="Cain’s Jawbone">La Mâchoire de Caïn</h3>
+          <p class="meta" data-en="Since 2025">Depuis 2025</p>
+          <p class="project-text" data-en="An AI tool to help solve this puzzle book: entity extraction, RAG, GraphRAG and a knowledge graph.">Un outil IA pour aider à résoudre ce livre-énigme : extraction d’entités, RAG, GraphRAG et knowledge graph.</p>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V18 A2 2 0 0 1 18 20 H6 A2 2 0 0 1 4 18Z"></path><path d="M9 15 H15"></path></svg>
+          <h3>Homelab</h3>
+          <p class="meta">Self-hosted · LAN</p>
+          <p class="project-text" data-en="A Ubuntu mini PC running the day-to-day stack: Coolify to deploy apps, local AI with Ollama and Open WebUI, monitoring, offline content, and homemade HTTPS.">Un mini PC Ubuntu qui fait tourner le quotidien : Coolify pour déployer les apps, IA locale avec Ollama et Open WebUI, monitoring, contenus hors-ligne et HTTPS maison.</p>
+        </article>
+      </div>
+    </div></section>
+
+    <section id="contact" class="band"><div class="container contact">
+      <div>
+        <h2>Contact</h2>
+        <p class="lead"><span data-en="For a technical conversation, a field note, or simply to say hello.">Pour un échange technique, un retour d’expérience, ou simplement dire bonjour.</span> <span data-en="LinkedIn is the easiest way to reach me. GitHub stays open for public code.">Le plus simple est de passer par LinkedIn. GitHub reste ouvert pour le code public.</span></p>
+      </div>
+      <div class="actions">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/alexandre-vanryssel-89a148b" target="_blank" rel="noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 11 L8 16"></path><path d="M8 8 L8 8.01"></path><path d="M12 16 L12 11"></path><path d="M12 13 C12 10 16 10 16 13 L16 16"></path></svg><span>LinkedIn</span></a>
+          <a class="btn" href="https://github.com/avysel" target="_blank" rel="noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path></svg><span>GitHub</span></a>
+        </div>
+    </div></section>
   </main>
 
-  <script>
-    const spot = document.getElementById('spotlight');
-  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      document.addEventListener('mousemove', (e) => {
-        spot.style.left = e.clientX + 'px';
-        spot.style.top = e.clientY + 'px';
-      });
-    } else {
-      spot.style.display = 'none';
-    }
-  </script>
+  <footer class="site-footer">
+    <div class="container bar">
+      <span>© 2026 Alexandre Vanryssel</span>
+      <a href="#accueil" data-en="Back to top">Retour en haut</a>
+    </div>
+  </footer>
 </body>
 </html>

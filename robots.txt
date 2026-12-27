@@ -1,6 +1,5 @@
 User-agent: *
-Allow: /index.html
 Allow: /
-Disallow: /resume/
-Disallow: /images/
 Disallow: /design/
+
+Sitemap: https://avysel.com/sitemap.xml
