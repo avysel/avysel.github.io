@@ -76,6 +76,29 @@ Un design system audacieux qui combine la palette tech sombre de Nexus Prism (in
 
 ---
 
+### [Classique Bleu](./classique-bleu/index-classique-bleu.html)
+
+**Thème clair classique et épuré, un seul accent bleu**
+
+Un design system calme et lisible : sections blanches et gris très pâle, bordures fines, coins légèrement arrondis, aucune ombre. Le bleu est réservé aux liens, aux icônes et au bouton principal. Mode sombre inclus, sans Bootstrap.
+
+**Caractéristiques** : Fonds clairs, bordures fines, coins arrondis, mode sombre
+
+**Vignette** :
+```
+╭─────────────────────────╮
+│  CLASSIQUE BLEU         │
+│  ╭──────╮  ╭──────╮     │
+│  │ CARD │  │ CARD │     │
+│  ╰──────╯  ╰──────╯     │
+│  ╭───────────────╮      │
+│  │  ONE BLUE     │      │
+│  ╰───────────────╯      │
+╰─────────────────────────╯
+```
+
+---
+
 ### [Coral Prism](./coral-prism/index-coral-prism.html)
 
 **Couleurs vibrantes + Formes modernes arrondies**
@@ -172,6 +195,29 @@ Un design system professionnel spécialement conçu pour les CV et résumés, op
 
 ---
 
+### [Terracotta](./terracotta/index-terracotta.html)
+
+**Thème clair et chaud, cartes au coin replié**
+
+Un design system tech sans bleu ni arrondis : un accent terracotta sur fond blanc, des cartes gris très pâle dont le coin est coupé et replié comme une fiche, et des libellés en police de code. Mode sombre inclus, sans Bootstrap.
+
+**Caractéristiques** : Coins coupés, accent terracotta, libellés monospace, mode sombre
+
+**Vignette** :
+```
+┌─────────────────────────┐
+│  TERRACOTTA             │
+│  ┌─────◣   ┌─────◣      │
+│  │ CARD │  │ CARD │     │
+│  └──────┘  └──────┘     │
+│  ┌──────────────◣       │
+│  │  FOLDED CORNER│      │
+│  └───────────────┘      │
+└─────────────────────────┘
+```
+
+---
+
 ## 📋 Guide d'utilisation
 
 ### Structure des fichiers
@@ -205,10 +251,12 @@ Tous les design systems utilisent des variables CSS (`:root`) pour faciliter la 
 | **Aether Brutal** | Clair | Géométriques | Tech (clair) | Sites tech audacieux |
 | **Aether Prism** | Clair | Arrondies | Tech (clair) | Sites professionnels modernes |
 | **Brutal Prism** | Sombre | Géométriques | Tech (sombre) | Sites tech audacieux |
+| **Classique Bleu** | Clair + sombre | Arrondies | Bleu et gris | Sites personnels sobres |
 | **Coral Prism** | Clair | Arrondies | Vibrantes | Projets créatifs |
 | **Neo Brutalist** | Clair | Géométriques | Vibrantes | Identité visuelle audacieuse |
 | **Nexus Prism** | Sombre | Arrondies | Tech (sombre) | Sites professionnels modernes |
 | **Resume Pro** | Clair | Arrondies | Professionnel | CV et résumés |
+| **Terracotta** | Clair + sombre | Coins coupés | Terracotta et gris chaud | Sites personnels tech |
 
 ---
 

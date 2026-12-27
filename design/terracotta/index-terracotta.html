@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terracotta Design System - Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500&display=swap">
+    <style>
+/* ---------- Couleurs et bases ---------- */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --tint: #f6f5f3;
+  --card: #f6f5f3;
+  --ink: #23201e;
+  --soft: #655f5a;
+  --line: #e2ddd8;
+  --accent: #a3452b;
+  --on-accent: #ffffff;
+  --fold: #efc4b2;
+  --lane-frame: #e8e6e3;
+  --lane-delivery: #f9ddd0;
+  --lane-chain: #f7e8bf;
+  --lane-ai: #d8e8dc;
+  --cut: 22px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161514;
+  --tint: #201e1c;
+  --card: #24211f;
+  --ink: #f0ece8;
+  --soft: #b8b0a9;
+  --line: #3a3531;
+  --accent: #f2a88e;
+  --on-accent: #2b130b;
+  --fold: #7c4431;
+  --lane-frame: #383431;
+  --lane-delivery: #5c3627;
+  --lane-chain: #4f431f;
+  --lane-ai: #2b4634;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16.5px/1.6 Onest, system-ui, sans-serif; }
+
+h1, h2, h3, p, dl, dd, ul { margin: 0; }
+h1, h2, h3 { font-weight: 500; }
+h1 { font-size: clamp(29px, 2.9vw, 36px); line-height: 1.15; letter-spacing: -0.02em; }
+h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; }
+h3 { font-size: 18px; line-height: 1.35; }
+
+a { color: inherit; }
+a:hover { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+section[id] > .container { padding-top: 64px; padding-bottom: 64px; }
+.band { background: var(--tint); }
+article > p { color: var(--soft); }
+.lead { margin: 6px 0 32px; color: var(--soft); }
+.meta, .period-date, .eyebrow, .profile dt { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; line-height: 1.5; color: var(--soft); }
+
+.icon, .btn-icon { display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; }
+.icon { width: 24px; height: 24px; margin-bottom: 14px; color: var(--accent); }
+.btn-icon { width: 18px; height: 18px; }
+
+.skip { position: absolute; left: 16px; top: -60px; padding: 10px 16px; background: var(--accent); color: var(--on-accent); }
+.skip:focus { top: 12px; z-index: 2; }
+
+/* ---------- La fiche : un coin coupé, replié ---------- */
+.card, .profile, .period, .avatar { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
+.card { position: relative; background: var(--card); }
+.card::after { content: ""; position: absolute; top: 0; right: 0; width: var(--cut); height: var(--cut); background: var(--fold); clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.project { transition: background .2s; }
+.project:hover::after { background: var(--accent); }
+
+/* ---------- Boutons ---------- */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+.btn { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--fold); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.btn:hover { text-decoration-color: var(--accent); }
+.btn-primary { padding: 0 30px 0 20px; background: var(--accent); color: var(--on-accent); text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+.btn-primary:hover { color: var(--on-accent); background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+.btn-primary:focus-visible { outline-color: var(--on-accent); outline-offset: -5px; }
+
+/* ---------- En-tête et pied de page ---------- */
+.site-header { position: relative; z-index: 1; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; padding-top: 12px; padding-bottom: 12px; }
+.logo { margin-right: auto; padding: 8px 0; font: 500 17px "JetBrains Mono", ui-monospace, monospace; text-decoration: none; }
+.logo::after { content: "_"; color: var(--accent); }
+nav { display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 15.5px; }
+nav a { padding: 10px 0; text-decoration: none; }
+nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.tools { display: flex; }
+.tools button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; font: inherit; font-size: 15.5px; cursor: pointer; }
+.tools button:hover { color: var(--accent); }
+.site-footer { font-size: 14.5px; color: var(--soft); }
+.site-footer .bar { justify-content: space-between; }
+.site-footer a { padding: 10px 0; color: var(--ink); text-underline-offset: 4px; }
+
+/* ---------- Accueil : deux côtés, séparés par une diagonale ---------- */
+main { overflow-x: clip; }
+.hero { position: relative; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 0 110px; padding-top: 0; padding-bottom: 60px; }
+.hero-text { padding: 56px 0 60px; }
+.eyebrow { margin-bottom: 14px; color: var(--accent); font-size: 14px; }
+.intro { max-width: 540px; margin: 18px 0 26px; font-size: 18px; color: var(--soft); }
+.profile { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 48px 0; clip-path: none; }
+/* le fond du côté droit file jusqu'au bord de l'écran */
+.profile::before { content: ""; position: absolute; z-index: -1; top: -70px; bottom: 0; left: -95px; width: 100vw; background: var(--tint); clip-path: polygon(70px 0, 100% 0, 100% 100%, 0 100%); }
+.hero { z-index: 0; }
+.avatar { --cut: 16px; display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 20px; background: var(--accent); color: var(--on-accent); font-size: 21px; font-weight: 500; }
+.profile dl > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 20px; padding: 13px 0; }
+.profile dl > div + div { border-top: 1px solid var(--line); }
+.profile dd { font-weight: 500; }
+.stack { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; padding: 0; list-style: none; }
+.stack li { padding: 20px 26px 22px; }
+.stack strong { display: block; margin-bottom: 3px; font-size: 19px; font-weight: 500; line-height: 1.3; }
+
+/* ---------- Textes en colonnes ---------- */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 72px; }
+.grid-2 h3 { font-size: 20px; margin: 2px 0 8px; }
+.split { display: grid; grid-template-columns: 1fr 1.7fr; gap: 28px 72px; }
+.split .lead { margin-bottom: 0; }
+.talk h3 { margin: 4px 0 8px; font-size: 23px; }
+.talk .btn { margin-top: 12px; }
+.contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+.contact > div:first-child { flex: 1 1 480px; }
+.contact .lead { max-width: 620px; margin-bottom: 0; }
+
+/* ---------- Parcours : couloirs verticaux ----------
+   Colonnes : années | cadre | delivery | blockchain | IA
+   Lignes   : titres | 2003 | 2008 | 2012 | 2018 | 2021 | 2023 | 2025 → aujourd'hui */
+.lanes {
+  --cut: 18px;
+  display: grid;
+  grid-template-columns: 84px .72fr 1.2fr 1.08fr 1fr;
+  grid-template-rows:
+    52px minmax(84px, auto) minmax(62px, auto) minmax(110px, auto)
+    minmax(92px, auto) minmax(84px, auto) minmax(100px, auto) minmax(116px, auto);
+  column-gap: 14px;
+}
+.lane { position: relative; grid-row: 1 / 9; padding-top: 12px; font-weight: 500; }
+.lane::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--tint), var(--tint)); }
+.lane span { padding-left: 18px; }
+.lane-frame { grid-column: 2; }
+.lane-delivery { grid-column: 3; }
+.lane-chain { grid-column: 4; }
+.lane-ai { grid-column: 5; }
+.lanes { position: relative; z-index: 0; }
+
+/* Chaque année trace aussi le repère horizontal qui traverse les couloirs */
+.year { position: relative; grid-column: 1 / 6; margin-top: -10px; font: 13px/20px "JetBrains Mono", ui-monospace, monospace; color: var(--soft); }
+.year:not(.today)::after { content: ""; position: absolute; left: 44px; right: 0; top: 10px; border-top: 1px dashed var(--line); }
+.y2003 { grid-row: 2; }
+.y2008 { grid-row: 3; }
+.y2012 { grid-row: 4; }
+.y2018 { grid-row: 5; }
+.y2021 { grid-row: 6; }
+.y2023 { grid-row: 7; }
+.y2025 { grid-row: 8; }
+.today { grid-row: 8; align-self: end; margin: 0; }
+
+.period { position: relative; margin: 3px 0; padding: 16px 20px 20px 18px; }
+.period p { margin-top: 8px; font-size: 15.5px; line-height: 1.5; color: var(--ink); }
+.period .period-date { margin-top: 2px; font-size: 13px; }
+.p-studies, .p-esn, .p-freelance { grid-column: 2; background: var(--lane-frame); }
+.p-java, .p-design, .p-lead { grid-column: 3; background: var(--lane-delivery); }
+.p-chain { grid-column: 4; background: var(--lane-chain); }
+.p-ai { grid-column: 5; background: var(--lane-ai); }
+.p-studies { grid-row: 2 / 3; }
+.p-esn { grid-row: 3 / 8; }
+.p-freelance { grid-row: 8 / 9; }
+.p-java { grid-row: 2 / 4; }
+.p-design { grid-row: 4 / 6; }
+.p-lead { grid-row: 6 / 9; }
+.p-chain { grid-row: 5 / 9; }
+.p-ai { grid-row: 7 / 9; }
+.p-freelance, .p-lead, .p-chain { margin-bottom: 0; }
+.p-ai { margin-bottom: 52px; }
+
+/* ---------- Projets ---------- */
+.projects-main, .projects { display: grid; gap: 18px; }
+.projects-main { grid-template-columns: repeat(2, 1fr); margin-bottom: 18px; }
+.projects { grid-template-columns: repeat(3, 1fr); }
+.project { display: flex; flex-direction: column; padding: 24px 28px 16px 26px; }
+.project-text { margin: 10px 0 12px; font-size: 15.5px; line-height: 1.55; }
+.projects-main .project { --cut: 32px; padding: 28px 40px 20px 30px; }
+.projects-main h3 { font-size: 21px; }
+.projects-main .project-text { font-size: 16.5px; }
+.links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: auto; }
+.links a { padding: 7px 0; font-size: 15.5px; font-weight: 500; color: var(--accent); text-decoration: underline; text-decoration-color: var(--fold); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.links a:hover { text-decoration-color: var(--accent); }
+
+/* ---------- Tablette et téléphone ---------- */
+@media (max-width: 1000px) {
+  .projects { grid-template-columns: repeat(2, 1fr); }
+  .hero { gap: 0 90px; }
+}
+
+@media (max-width: 860px) {
+  .hero, .split { grid-template-columns: 1fr; }
+  .site-header nav { order: 1; flex: 1 0 100%; }
+  .hero-text { padding: 36px 0 44px; }
+  .profile { padding: 44px 0 34px; }
+  .profile::before { top: 0; left: -28px; clip-path: polygon(0 34px, 100% 0, 100% 100%, 0 100%); }
+  .stack { margin-top: 28px; }
+
+  /* Mêmes blocs, mêmes textes : les couloirs défilent de côté si la place manque */
+  .lanes {
+    grid-template-columns: 46px minmax(108px, .75fr) minmax(170px, 1.2fr) minmax(156px, 1.1fr) minmax(140px, 1fr);
+    column-gap: 6px;
+    overflow-x: auto;
+  }
+  .lane span { padding-left: 11px; }
+  .today { display: none; }
+  .period { padding: 14px 10px 16px 11px; }
+  .period h3 { font-size: 16px; }
+  .period p { font-size: 15px; }
+  .period .period-date { font-size: 12px; letter-spacing: -0.02em; }
+}
+
+@media (max-width: 640px) {
+  .stack, .grid-2, .projects-main, .projects { grid-template-columns: 1fr; }
+}
+
+/* ---------- Showcase only ---------- */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 26px 20px; margin: 0; padding: 0; list-style: none; }
+.swatches i { display: block; height: 72px; margin-bottom: 10px; border: 1px solid var(--line); }
+.swatches strong { display: block; font-size: 15px; font-weight: 500; }
+.swatches code { margin-right: 12px; font-size: 13px; color: var(--soft); }
+.specimen > * { margin-bottom: 16px; }
+.specimen > :last-child { margin-bottom: 0; }
+    </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container bar">
+      <a class="logo" href="#top">terracotta</a>
+      <nav aria-label="Main">
+        <a href="#colors">Colors</a>
+        <a href="#typography">Typography</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#cards">Cards</a>
+        <a href="#timeline">Timeline</a>
+      </nav>
+      <div class="tools"><button type="button" id="theme" aria-label="Toggle theme"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5 A8.5 8.5 0 1 1 10 4 A7 7 0 0 0 20 14.5Z"></path></svg></button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div class="hero-text">
+        <p class="eyebrow">Design system</p>
+        <h1>Terracotta</h1>
+        <p class="intro">Warm light theme with folded-corner cards, with a matching dark mode. Complete showcase of components and styles.</p>
+        <div class="actions"><a class="btn btn-primary" href="#cards"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path></svg><span>Primary</span></a><a class="btn" href="#colors"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path></svg><span>Secondary</span></a></div>
+      </div>
+      <aside class="profile">
+        <div class="avatar" aria-hidden="true">T</div>
+        <dl>
+          <div><dt>Themes</dt><dd>Light and dark</dd></div>
+          <div><dt>Accent</dt><dd class="hex" data-light="#a3452b" data-dark="#f2a88e">#a3452b</dd></div>
+          <div><dt>Weights</dt><dd>400 and 500</dd></div>
+        </dl>
+      </aside>
+      <ul class="stack">
+        <li class="card"><strong>Highlight</strong><span class="meta">Short supporting line</span></li>
+        <li class="card"><strong>Highlight</strong><span class="meta">Short supporting line</span></li>
+        <li class="card"><strong>Highlight</strong><span class="meta">Short supporting line</span></li>
+      </ul>
+    </section>
+
+    <section id="colors" class="band"><div class="container">
+      <h2>Color palette</h2>
+      <p class="lead">Values follow the active theme. Use the moon button to compare.</p>
+      <ul class="swatches">
+        <li><i style="background: var(--bg)"></i><strong>Page background</strong><code>--bg</code><code class="hex" data-light="#ffffff" data-dark="#161514">#ffffff</code></li>
+        <li><i style="background: var(--tint)"></i><strong>Alternate section background</strong><code>--tint</code><code class="hex" data-light="#f6f5f3" data-dark="#201e1c">#f6f5f3</code></li>
+        <li><i style="background: var(--card)"></i><strong>Card background</strong><code>--card</code><code class="hex" data-light="#f6f5f3" data-dark="#24211f">#f6f5f3</code></li>
+        <li><i style="background: var(--ink)"></i><strong>Primary text</strong><code>--ink</code><code class="hex" data-light="#23201e" data-dark="#f0ece8">#23201e</code></li>
+        <li><i style="background: var(--soft)"></i><strong>Secondary text</strong><code>--soft</code><code class="hex" data-light="#655f5a" data-dark="#b8b0a9">#655f5a</code></li>
+        <li><i style="background: var(--line)"></i><strong>Thin separators</strong><code>--line</code><code class="hex" data-light="#e2ddd8" data-dark="#3a3531">#e2ddd8</code></li>
+        <li><i style="background: var(--accent)"></i><strong>Accent</strong><code>--accent</code><code class="hex" data-light="#a3452b" data-dark="#f2a88e">#a3452b</code></li>
+        <li><i style="background: var(--on-accent)"></i><strong>Text on accent</strong><code>--on-accent</code><code class="hex" data-light="#ffffff" data-dark="#2b130b">#ffffff</code></li>
+        <li><i style="background: var(--fold)"></i><strong>Folded corner and link underlines</strong><code>--fold</code><code class="hex" data-light="#efc4b2" data-dark="#7c4431">#efc4b2</code></li>
+        <li><i style="background: var(--lane-frame)"></i><strong>Timeline lane</strong><code>--lane-frame</code><code class="hex" data-light="#e8e6e3" data-dark="#383431">#e8e6e3</code></li>
+        <li><i style="background: var(--lane-delivery)"></i><strong>Timeline lane</strong><code>--lane-delivery</code><code class="hex" data-light="#f9ddd0" data-dark="#5c3627">#f9ddd0</code></li>
+        <li><i style="background: var(--lane-chain)"></i><strong>Timeline lane</strong><code>--lane-chain</code><code class="hex" data-light="#f7e8bf" data-dark="#4f431f">#f7e8bf</code></li>
+        <li><i style="background: var(--lane-ai)"></i><strong>Timeline lane</strong><code>--lane-ai</code><code class="hex" data-light="#d8e8dc" data-dark="#2b4634">#d8e8dc</code></li>
+      </ul>
+    </div></section>
+
+    <section id="typography"><div class="container">
+      <h2>Typography</h2>
+      <p class="lead">Two weights only. Size and color carry the hierarchy.</p>
+      <div class="specimen">
+        <h1>Heading 1, page title</h1>
+        <h2>Heading 2, section title</h2>
+        <h3>Heading 3, card title</h3>
+        <p>Body text. Regular weight, comfortable line height, used for descriptions and paragraphs.</p>
+        <p class="lead">Lead text, one line under a section title.</p>
+        <p class="meta">Meta text, for dates and labels.</p>
+        <p><a href="#typography">Inline link</a></p>
+      </div>
+    </div></section>
+
+    <section id="buttons" class="band"><div class="container">
+      <h2>Buttons</h2>
+      <p class="lead">One primary action per group.</p>
+      <div class="actions"><a class="btn btn-primary" href="#buttons"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path></svg><span>Primary</span></a><a class="btn" href="#buttons"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path></svg><span>Secondary</span></a></div>
+    </div></section>
+
+    <section id="cards"><div class="container">
+      <h2>Cards</h2>
+      <p class="lead">Two large cards for what matters most, then a grid of three.</p>
+      <div class="projects-main">
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path></svg>
+          <h3>Main card</h3>
+          <p class="meta">Category · 2026</p>
+          <p class="project-text">Larger title and padding. Links stay aligned at the bottom.</p>
+          <div class="links"><a href="#cards">Visit</a><a href="#cards">Source</a></div>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 H14 L19 8 V19 A2 2 0 0 1 17 21 H7 A2 2 0 0 1 5 19 V5 A2 2 0 0 1 7 3Z"></path><path d="M9 12 H15 M9 16 H13"></path></svg>
+          <h3>Main card</h3>
+          <p class="meta">Category · 2026</p>
+          <p class="project-text">Same component, inside a two-column grid.</p>
+          <div class="links"><a href="#cards">Visit</a><a href="#cards">Source</a></div>
+        </article>
+      </div>
+      <div class="projects">
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7 V12 L15.5 14"></path></svg>
+          <h3>Card</h3>
+          <p class="meta">Category</p>
+          <p class="project-text">Icon, title, meta, text and links.</p>
+          <div class="links"><a href="#cards">Visit</a><a href="#cards">Source</a></div>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6 C9 4 6 4 3 5 V18 C6 17 9 17 12 19 C15 17 18 17 21 18 V5 C18 4 15 4 12 6Z M12 6 V19"></path></svg>
+          <h3>Card</h3>
+          <p class="meta">Category</p>
+          <p class="project-text">Cards in a row share the same height, whatever their text.</p>
+          <div class="links"><a href="#cards">Visit</a><a href="#cards">Source</a></div>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path></svg>
+          <h3>Card</h3>
+          <p class="meta">Category</p>
+          <p class="project-text">Three columns, then two, then one.</p>
+          <div class="links"><a href="#cards">Visit</a><a href="#cards">Source</a></div>
+        </article>
+      </div>
+    </div></section>
+
+    <section id="timeline"><div class="container">
+      <h2>Timeline</h2>
+      <p class="lead">Vertical swim lanes: read across to see what happened at the same time.</p>
+      <div class="lanes" tabindex="0">
+        <div class="lane lane-frame"><span>Context</span></div>
+        <div class="lane lane-delivery"><span>Delivery</span></div>
+        <div class="lane lane-chain"><span>Blockchain</span></div>
+        <div class="lane lane-ai"><span>AI</span></div>
+        <span class="year y2003">2003</span>
+        <span class="year y2008">2008</span>
+        <span class="year y2012">2012</span>
+        <span class="year y2018">2018</span>
+        <span class="year y2021">2021</span>
+        <span class="year y2023">2023</span>
+        <span class="year y2025">2025</span>
+        <span class="year today">Today</span>
+        <article class="period p-studies"><h3>Studies</h3><div class="period-details"><p class="period-date">2003 – 2008</p></div></article>
+        <article class="period p-esn"><h3>Company A</h3><div class="period-details"><p class="period-date">2008 – 2024</p></div></article>
+        <article class="period p-freelance"><h3>Freelance</h3><div class="period-details"><p class="period-date">since 2025</p></div></article>
+        <article class="period p-java"><h3>First steps</h3><div class="period-details"><p class="period-date">2003 – 2012</p><p>Blocks span their real duration, so overlapping periods read across.</p></div></article>
+        <article class="period p-design"><h3>Second step</h3><div class="period-details"><p class="period-date">2012 – 2021</p><p>Each lane has one pale tint. Text stays inside its block at every screen size.</p></div></article>
+        <article class="period p-lead"><h3>Current role</h3><div class="period-details"><p class="period-date">2021 – today</p><p>Ongoing periods run to the bottom of the lane.</p></div></article>
+        <article class="period p-chain"><h3>Side activity</h3><div class="period-details"><p class="period-date">2018 – today</p><p>Starts at its own year, in its own lane.</p></div></article>
+        <article class="period p-ai"><h3>Shorter activity</h3><div class="period-details"><p class="period-date">2023 – 2025</p><p>Ends before the bottom.</p></div></article>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container bar"><span>Terracotta Design System</span><a href="#top">Back to top</a></div></footer>
+
+  <script>
+    document.getElementById('theme').addEventListener('click', () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.querySelectorAll('.hex').forEach((el) => { el.textContent = el.dataset[root.dataset.theme]; });
+    });
+  </script>
+</body>
+</html>
