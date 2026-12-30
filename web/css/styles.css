@@ -117,6 +117,10 @@ main { overflow-x: clip; }
 .split .lead { margin-bottom: 0; }
 .prose { color: var(--soft); }
 .prose p + p { margin-top: 16px; }
+.langs { margin: 0; padding: 0; list-style: none; color: var(--soft); }
+.langs li { display: grid; grid-template-columns: 96px 1fr; gap: 0 16px; }
+.langs li + li { margin-top: 10px; }
+.langs strong { color: var(--ink); font-weight: 500; }
 .talk h3 { margin: 4px 0 8px; font-size: 23px; }
 .talk .btn { margin-top: 12px; }
 .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
@@ -220,5 +224,6 @@ main { overflow-x: clip; }
 }
 
 @media (max-width: 640px) {
+  .langs li { grid-template-columns: 1fr; }
   .stack, .projects-main, .projects { grid-template-columns: 1fr; }
 }
