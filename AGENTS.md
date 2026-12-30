@@ -7,7 +7,7 @@ Rules for any agent working on this repository: the personal site of Alexandre V
 - Static site in plain HTML, CSS and JavaScript. No build step.
 - `web/` holds everything that is published: `index.html`, `css/styles.css`, `js/main.js`, `favicon.svg`, `robots.txt`, `sitemap.xml`, the Google verification file and `.nojekyll`.
 - The repository root is not published: `README.md`, `AGENTS.md`, `.gitignore` and `design/` (the owner's design library, keep it). Anything that must be published goes in `web/`. Anything that must not be published stays at the root.
-- Deployed to GitHub Pages (`avysel/avysel.github.io`, branch `main`).
+- Deployed to GitHub Pages (`avysel/avysel.github.io`, branch `main`) by the GitHub Actions workflow `.github/workflows/pages.yml`, which publishes only `web/`.
 - Google Analytics tag (Google's current snippet, `gtm.js?id=G-98S87CHWHM`) sits right after `<head>`. Do not rewrite it.
 
 ## How to work
