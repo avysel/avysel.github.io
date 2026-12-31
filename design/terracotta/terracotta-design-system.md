@@ -2,14 +2,14 @@
 
 ## Overview
 
-Terracotta is a warm, light design system for a technical personal site. It avoids the usual blue and the usual rounded corners: its signature is the **folded corner**, a card with its top-right corner cut and folded like an index card. Code-style labels give it a tech tone without decoration.
+Terracotta is a light design system for a technical personal site: a terracotta accent on cool greys. It avoids the usual blue and the usual rounded corners: its signature is the **folded corner**, a card with its top-right corner cut and folded like an index card. Code-style labels give it a tech tone without decoration.
 
 Unlike the other systems of this collection, it does not use Bootstrap: layout relies on CSS Grid and Flexbox. It ships with a light and a dark theme.
 
 ## Design Principles
 
 1. **No blue, no rounded corners**: one terracotta accent, cut corners instead of radius
-2. **Light and quiet**: white page, very pale neutral grey, no shadows, no borders on cards
+2. **Light and quiet**: white page, very pale cool grey, no shadows, no borders on cards
 3. **Tech through type**: dates and labels in monospace, everything else in a soft sans-serif
 4. **Modest hierarchy**: two weights, no oversized titles
 5. **One filled button**: every other action is an underlined link
@@ -20,14 +20,14 @@ Unlike the other systems of this collection, it does not use Bootstrap: layout r
 
 ```css
 --bg: #ffffff;              /* Page background */
---tint: #f6f5f3;            /* Alternate section background */
---card: #f6f5f3;            /* Card background */
---ink: #23201e;             /* Primary text */
---soft: #655f5a;            /* Secondary text */
---line: #e2ddd8;            /* Thin separators */
---accent: #a3452b;          /* Accent: links, icons, primary button */
+--tint: #f4f6f8;            /* Alternate section background */
+--card: #f4f6f8;            /* Card background */
+--ink: #0e1116;             /* Primary text */
+--soft: #545c68;            /* Secondary text */
+--line: #dde2e8;            /* Thin separators */
+--accent: #c8492b;          /* Accent: links, icons, primary button */
 --on-accent: #ffffff;       /* Text on accent */
---fold: #efc4b2;            /* Folded corner and link underlines */
+--fold: #c8492b;            /* Folded corner */
 --lane-frame: #e8e6e3;      /* Timeline lane: context */
 --lane-delivery: #f9ddd0;   /* Timeline lane: delivery */
 --lane-chain: #f7e8bf;      /* Timeline lane: blockchain */
@@ -39,15 +39,15 @@ Unlike the other systems of this collection, it does not use Bootstrap: layout r
 Applied with `data-theme="dark"` on the `<html>` element.
 
 ```css
---bg: #161514;              /* Page background */
---tint: #201e1c;            /* Alternate section background */
---card: #24211f;            /* Card background */
---ink: #f0ece8;             /* Primary text */
---soft: #b8b0a9;            /* Secondary text */
---line: #3a3531;            /* Thin separators */
---accent: #f2a88e;          /* Accent: links, icons, primary button */
---on-accent: #2b130b;       /* Text on accent */
---fold: #7c4431;            /* Folded corner and link underlines */
+--bg: #0e1116;              /* Page background */
+--tint: #151a21;            /* Alternate section background */
+--card: #1a2029;            /* Card background */
+--ink: #eef1f5;             /* Primary text */
+--soft: #a7b0bc;            /* Secondary text */
+--line: #2d3540;            /* Thin separators */
+--accent: #f2643f;          /* Accent: links, icons, primary button */
+--on-accent: #0e1116;       /* Text on accent */
+--fold: #f2643f;            /* Folded corner */
 --lane-frame: #383431;      /* Timeline lane: context */
 --lane-delivery: #5c3627;   /* Timeline lane: delivery */
 --lane-chain: #4f431f;      /* Timeline lane: blockchain */
@@ -81,7 +81,7 @@ No `border-radius` anywhere. The cut corner comes from `clip-path`, sized by one
 clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
 ```
 
-The fold itself is a `::after` triangle filled with `--fold`. On project cards it turns to `--accent` on hover.
+The fold itself is a `::after` triangle filled with `--fold`. On project cards it turns to `--ink` on hover.
 
 No shadows. `clip-path` also clips outlines, so the primary button draws its focus ring inside its own edge.
 
@@ -90,12 +90,20 @@ No shadows. `clip-path` also clips outlines, so the primary button draws its foc
 ### Buttons
 
 - `.btn-primary`: filled with the accent, bottom-right corner cut
-- `.btn`: plain text with an icon and a 2px underline in `--fold`
+- `.btn`: plain text with an icon and a 2px underline in `--fold` (turns to `--ink` on hover)
 
 ### Cards
 
 - `.card`: pale fill, folded corner, no border
-- `.card.project`: icon, title, meta, text, links aligned at the bottom
+- `.card.project`: icon, title, meta, text, tags, links aligned at the bottom
+
+### Tags
+
+- `.tags li`: small monospace label on a lane colour (`--lane-frame` by default, `--lane-chain` for blockchain, `--lane-ai` for AI)
+
+### Languages
+
+- `.langs`: one row per language, name in `--ink` and level in `--soft`, two columns that stack below 640px
 
 ### Hero
 
@@ -116,7 +124,7 @@ max-width: 1160px;   /* .container */
 padding: 0 28px;
 ```
 
-- Sections: 64px of vertical padding, alternating plain and `.band` backgrounds
+- Sections: 64px of vertical padding, alternating plain and `.band` backgrounds (keep the alternation when adding a section)
 - Project grid: 2 large cards, then 3 columns
 
 ## Responsive Design

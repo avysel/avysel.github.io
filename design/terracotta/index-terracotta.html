@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="fr" data-theme="light">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Terracotta Design System - Showcase</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500&display=swap">
-    <style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terracotta Design System - Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500&display=swap">
+  <style>
 /* ---------- Colors and base styles ---------- */
 :root {
   color-scheme: light;
   --bg: #ffffff;
-  --tint: #f6f5f3;
-  --card: #f6f5f3;
-  --ink: #23201e;
-  --soft: #655f5a;
-  --line: #e2ddd8;
-  --accent: #a3452b;
+  --tint: #f4f6f8;
+  --card: #f4f6f8;
+  --ink: #0e1116;
+  --soft: #545c68;
+  --line: #dde2e8;
+  --accent: #c8492b;
   --on-accent: #ffffff;
-  --fold: #efc4b2;
+  --fold: #c8492b;
   --lane-frame: #e8e6e3;
   --lane-delivery: #f9ddd0;
   --lane-chain: #f7e8bf;
@@ -29,15 +29,15 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #161514;
-  --tint: #201e1c;
-  --card: #24211f;
-  --ink: #f0ece8;
-  --soft: #b8b0a9;
-  --line: #3a3531;
-  --accent: #f2a88e;
-  --on-accent: #2b130b;
-  --fold: #7c4431;
+  --bg: #0e1116;
+  --tint: #151a21;
+  --card: #1a2029;
+  --ink: #eef1f5;
+  --soft: #a7b0bc;
+  --line: #2d3540;
+  --accent: #f2643f;
+  --on-accent: #0e1116;
+  --fold: #f2643f;
   --lane-frame: #383431;
   --lane-delivery: #5c3627;
   --lane-chain: #4f431f;
@@ -77,12 +77,12 @@ article > p { color: var(--soft); }
 .card { position: relative; background: var(--card); }
 .card::after { content: ""; position: absolute; top: 0; right: 0; width: var(--cut); height: var(--cut); background: var(--fold); clip-path: polygon(0 0, 100% 100%, 0 100%); }
 .project { transition: background .2s; }
-.project:hover::after { background: var(--accent); }
+.project:hover::after { background: var(--ink); }
 
 /* ---------- Buttons ---------- */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
 .btn { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--fold); text-decoration-thickness: 2px; text-underline-offset: 7px; }
-.btn:hover { text-decoration-color: var(--accent); }
+.btn:hover { text-decoration-color: var(--ink); }
 .btn-primary { padding: 0 30px 0 20px; background: var(--accent); color: var(--on-accent); text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
 .btn-primary:hover { color: var(--on-accent); background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
 .btn-primary:focus-visible { outline-color: var(--on-accent); outline-offset: -5px; }
@@ -108,6 +108,8 @@ main { overflow-x: clip; }
 .hero-text { padding: 56px 0 60px; }
 .eyebrow { margin-bottom: 14px; color: var(--accent); font-size: 14px; }
 .intro { max-width: 540px; margin: 18px 0 26px; font-size: 18px; color: var(--soft); }
+.intro p { text-wrap: pretty; }
+.intro p + p { margin-top: 12px; }
 .profile { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 48px 0; clip-path: none; }
 /* the right side background runs to the edge of the screen */
 .profile::before { content: ""; position: absolute; z-index: -1; top: -70px; bottom: 0; left: -95px; width: 100vw; background: var(--tint); clip-path: polygon(70px 0, 100% 0, 100% 100%, 0 100%); }
@@ -121,10 +123,14 @@ main { overflow-x: clip; }
 .stack strong { display: block; margin-bottom: 3px; font-size: 19px; font-weight: 500; line-height: 1.3; }
 
 /* ---------- Text columns ---------- */
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 72px; }
-.grid-2 h3 { font-size: 20px; margin: 2px 0 8px; }
 .split { display: grid; grid-template-columns: 1fr 1.7fr; gap: 28px 72px; }
 .split .lead { margin-bottom: 0; }
+.prose { color: var(--soft); }
+.prose p + p { margin-top: 16px; }
+.langs { margin: 0; padding: 0; list-style: none; color: var(--soft); }
+.langs li { display: grid; grid-template-columns: 96px 1fr; gap: 0 16px; }
+.langs li + li { margin-top: 10px; }
+.langs strong { color: var(--ink); font-weight: 500; }
 .talk h3 { margin: 4px 0 8px; font-size: 23px; }
 .talk .btn { margin-top: 12px; }
 .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
@@ -179,8 +185,7 @@ main { overflow-x: clip; }
 .p-lead { grid-row: 6 / 9; }
 .p-chain { grid-row: 5 / 9; }
 .p-ai { grid-row: 7 / 9; }
-.p-freelance, .p-lead, .p-chain { margin-bottom: 0; }
-.p-ai { margin-bottom: 52px; }
+.p-freelance, .p-lead, .p-chain, .p-ai { margin-bottom: 0; }
 
 /* ---------- Projects ---------- */
 .projects-main, .projects { display: grid; gap: 18px; }
@@ -192,8 +197,13 @@ main { overflow-x: clip; }
 .projects-main h3 { font-size: 21px; }
 .projects-main .project-text { font-size: 16.5px; }
 .links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: auto; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 8px; padding: 0; list-style: none; }
+.tags li { padding: 2px 9px; background: var(--lane-frame); font: 12.5px/1.6 "JetBrains Mono", ui-monospace, monospace; }
+.tags .tag-ai { background: var(--lane-ai); }
+.tags .tag-chain { background: var(--lane-chain); }
+.tags + .links { margin-top: 0; }
 .links a { padding: 7px 0; font-size: 15.5px; font-weight: 500; color: var(--accent); text-decoration: underline; text-decoration-color: var(--fold); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.links a:hover { text-decoration-color: var(--accent); }
+.links a:hover { text-decoration-color: var(--ink); }
 
 /* ---------- Tablet and mobile ---------- */
 @media (max-width: 1000px) {
@@ -224,148 +234,79 @@ main { overflow-x: clip; }
 }
 
 @media (max-width: 640px) {
-  .stack, .grid-2, .projects-main, .projects { grid-template-columns: 1fr; }
+  .langs li { grid-template-columns: 1fr; }
+  .stack, .projects-main, .projects { grid-template-columns: 1fr; }
 }
-
-/* ---------- Showcase only ---------- */
-.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 26px 20px; margin: 0; padding: 0; list-style: none; }
-.swatches i { display: block; height: 72px; margin-bottom: 10px; border: 1px solid var(--line); }
-.swatches strong { display: block; font-size: 15px; font-weight: 500; }
-.swatches code { margin-right: 12px; font-size: 13px; color: var(--soft); }
-.specimen > * { margin-bottom: 16px; }
-.specimen > :last-child { margin-bottom: 0; }
-    </style>
+  </style>
 </head>
 <body id="top">
+  <a class="skip" href="#content" data-en="Skip to content">Aller au contenu</a>
+
   <header class="site-header">
     <div class="container bar">
-      <a class="logo" href="#top">terracotta</a>
-      <nav aria-label="Main">
-        <a href="#colors">Colors</a>
-        <a href="#typography">Typography</a>
-        <a href="#buttons">Buttons</a>
-        <a href="#cards">Cards</a>
-        <a href="#timeline">Timeline</a>
+      <a class="logo" href="#top">avysel</a>
+      <nav aria-label="Principale" data-en-label="Main">
+        <a href="#activity" data-en="What I do">Activité</a>
+        <a href="#path" data-en="Path">Parcours</a>
+        <a href="#talks" data-en="Talks">Conférences</a>
+        <a href="#projects" data-en="Projects">Projets</a>
+        <a href="#languages" data-en="Languages">Langues</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <div class="tools"><button type="button" id="theme" aria-label="Toggle theme"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5 A8.5 8.5 0 1 1 10 4 A7 7 0 0 0 20 14.5Z"></path></svg></button></div>
+      <div class="tools">
+        <button type="button" id="theme" aria-label="Changer de thème" data-en-label="Toggle theme"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5 A8.5 8.5 0 1 1 10 4 A7 7 0 0 0 20 14.5Z"></path></svg></button>
+        <button type="button" id="lang" aria-label="Passer en anglais" data-en-label="Switch to French" data-en="FR">EN</button>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="content">
     <section class="container hero">
       <div class="hero-text">
-        <p class="eyebrow">Design system</p>
-        <h1>Terracotta</h1>
-        <p class="intro">Warm light theme with folded-corner cards, with a matching dark mode. Complete showcase of components and styles.</p>
-        <div class="actions"><a class="btn btn-primary" href="#cards"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path></svg><span>Primary</span></a><a class="btn" href="#colors"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path></svg><span>Secondary</span></a></div>
+        <p class="eyebrow" data-en="Tech Lead / Solution Architect · Lille">Tech Lead / Architecte solution · Lille</p>
+        <h1>Alexandre Vanryssel</h1>
+        <div class="intro">
+          <p data-en="Freelance Tech Lead and Solution Architect, specialising in Java. I design applications, lead engineering teams and see projects through to production.">Tech Lead et architecte solution freelance, spécialisé en Java. Je conçois des applications, j’encadre des équipes techniques et j’accompagne les projets jusqu’en production.</p>
+          <p data-en="I also work on blockchain and dabble in AI.">Je travaille aussi sur la blockchain et je touche un peu à l’IA.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/alexandre-vanryssel-89a148b" target="_blank" rel="noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 11 L8 16"></path><path d="M8 8 L8 8.01"></path><path d="M12 16 L12 11"></path><path d="M12 13 C12 10 16 10 16 13 L16 16"></path></svg><span>LinkedIn</span></a>
+          <a class="btn" href="https://github.com/avysel" target="_blank" rel="noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a>
+        </div>
       </div>
       <aside class="profile">
-        <div class="avatar" aria-hidden="true">T</div>
+        <div class="avatar" aria-hidden="true">AV</div>
         <dl>
-          <div><dt>Themes</dt><dd>Light and dark</dd></div>
-          <div><dt>Accent</dt><dd class="hex" data-light="#a3452b" data-dark="#f2a88e">#a3452b</dd></div>
-          <div><dt>Weights</dt><dd>400 and 500</dd></div>
+          <div><dt data-en="Years of experience">Années d’expérience</dt><dd>18+</dd></div>
+          <div><dt data-en="Current role">Rôle actuel</dt><dd data-en="Tech Lead / Solution Architect">Tech Lead / Architecte solution</dd></div>
+          <div><dt data-en="Focus">Terrains</dt><dd data-en="Java, blockchain, AI">Java, blockchain, IA</dd></div>
         </dl>
       </aside>
       <ul class="stack">
-        <li class="card"><strong>Highlight</strong><span class="meta">Short supporting line</span></li>
-        <li class="card"><strong>Highlight</strong><span class="meta">Short supporting line</span></li>
-        <li class="card"><strong>Highlight</strong><span class="meta">Short supporting line</span></li>
+        <li class="card"><strong>Java / Spring</strong><span class="meta" data-en="Core stack">Socle technique</span></li>
+        <li class="card"><strong>Blockchain</strong><span class="meta">Ethereum · Tezos · Avalanche · Sui</span></li>
+        <li class="card"><strong data-en="AI">IA</strong><span class="meta">RAG · GraphRAG</span></li>
       </ul>
     </section>
 
-    <section id="colors" class="band"><div class="container">
-      <h2>Color palette</h2>
-      <p class="lead">Values follow the active theme. Use the moon button to compare.</p>
-      <ul class="swatches">
-        <li><i style="background: var(--bg)"></i><strong>Page background</strong><code>--bg</code><code class="hex" data-light="#ffffff" data-dark="#161514">#ffffff</code></li>
-        <li><i style="background: var(--tint)"></i><strong>Alternate section background</strong><code>--tint</code><code class="hex" data-light="#f6f5f3" data-dark="#201e1c">#f6f5f3</code></li>
-        <li><i style="background: var(--card)"></i><strong>Card background</strong><code>--card</code><code class="hex" data-light="#f6f5f3" data-dark="#24211f">#f6f5f3</code></li>
-        <li><i style="background: var(--ink)"></i><strong>Primary text</strong><code>--ink</code><code class="hex" data-light="#23201e" data-dark="#f0ece8">#23201e</code></li>
-        <li><i style="background: var(--soft)"></i><strong>Secondary text</strong><code>--soft</code><code class="hex" data-light="#655f5a" data-dark="#b8b0a9">#655f5a</code></li>
-        <li><i style="background: var(--line)"></i><strong>Thin separators</strong><code>--line</code><code class="hex" data-light="#e2ddd8" data-dark="#3a3531">#e2ddd8</code></li>
-        <li><i style="background: var(--accent)"></i><strong>Accent</strong><code>--accent</code><code class="hex" data-light="#a3452b" data-dark="#f2a88e">#a3452b</code></li>
-        <li><i style="background: var(--on-accent)"></i><strong>Text on accent</strong><code>--on-accent</code><code class="hex" data-light="#ffffff" data-dark="#2b130b">#ffffff</code></li>
-        <li><i style="background: var(--fold)"></i><strong>Folded corner and link underlines</strong><code>--fold</code><code class="hex" data-light="#efc4b2" data-dark="#7c4431">#efc4b2</code></li>
-        <li><i style="background: var(--lane-frame)"></i><strong>Timeline lane</strong><code>--lane-frame</code><code class="hex" data-light="#e8e6e3" data-dark="#383431">#e8e6e3</code></li>
-        <li><i style="background: var(--lane-delivery)"></i><strong>Timeline lane</strong><code>--lane-delivery</code><code class="hex" data-light="#f9ddd0" data-dark="#5c3627">#f9ddd0</code></li>
-        <li><i style="background: var(--lane-chain)"></i><strong>Timeline lane</strong><code>--lane-chain</code><code class="hex" data-light="#f7e8bf" data-dark="#4f431f">#f7e8bf</code></li>
-        <li><i style="background: var(--lane-ai)"></i><strong>Timeline lane</strong><code>--lane-ai</code><code class="hex" data-light="#d8e8dc" data-dark="#2b4634">#d8e8dc</code></li>
-      </ul>
-    </div></section>
-
-    <section id="typography"><div class="container">
-      <h2>Typography</h2>
-      <p class="lead">Two weights only. Size and color carry the hierarchy.</p>
-      <div class="specimen">
-        <h1>Heading 1, page title</h1>
-        <h2>Heading 2, section title</h2>
-        <h3>Heading 3, card title</h3>
-        <p>Body text. Regular weight, comfortable line height, used for descriptions and paragraphs.</p>
-        <p class="lead">Lead text, one line under a section title.</p>
-        <p class="meta">Meta text, for dates and labels.</p>
-        <p><a href="#typography">Inline link</a></p>
+    <section id="activity" class="band"><div class="container split">
+      <h2 data-en="What I do">Ce que je fais</h2>
+      <div class="prose">
+        <p data-en="As a tech lead specialising in Java, I work with large companies on complex projects built on microservices architectures. I lead engineering teams, define the architecture and support quality, security, observability and operations policies.">Tech lead spécialisé en Java, j’interviens chez des grands comptes sur des projets complexes en architectures microservices. Je pilote des équipes techniques, je définis l’architecture et j’accompagne les politiques de qualité, sécurité, observabilité et exploitation.</p>
+        <p data-en="My goal is to bring every project towards my vision of a fast, secure and reliable application.">Mon objectif est d’amener chaque projet vers ma vision d’une application performante, sécurisée et fiable.</p>
+        <p data-en="I also have complementary expertise in DevOps and cloud, with Docker, Kubernetes, GCP and Azure, and in blockchain, across Ethereum, Tezos, Avalanche and Sui.">J’ai aussi une expertise complémentaire en DevOps et cloud, avec Docker, Kubernetes, GCP et Azure, et en blockchain, sur Ethereum, Tezos, Avalanche et Sui.</p>
       </div>
     </div></section>
 
-    <section id="buttons" class="band"><div class="container">
-      <h2>Buttons</h2>
-      <p class="lead">One primary action per group.</p>
-      <div class="actions"><a class="btn btn-primary" href="#buttons"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path></svg><span>Primary</span></a><a class="btn" href="#buttons"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path></svg><span>Secondary</span></a></div>
-    </div></section>
-
-    <section id="cards"><div class="container">
-      <h2>Cards</h2>
-      <p class="lead">Two large cards for what matters most, then a grid of three.</p>
-      <div class="projects-main">
-        <article class="card project">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path></svg>
-          <h3>Main card</h3>
-          <p class="meta">Category · 2026</p>
-          <p class="project-text">Larger title and padding. Links stay aligned at the bottom.</p>
-          <div class="links"><a href="#cards">Visit</a><a href="#cards">Source</a></div>
-        </article>
-        <article class="card project">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 H14 L19 8 V19 A2 2 0 0 1 17 21 H7 A2 2 0 0 1 5 19 V5 A2 2 0 0 1 7 3Z"></path><path d="M9 12 H15 M9 16 H13"></path></svg>
-          <h3>Main card</h3>
-          <p class="meta">Category · 2026</p>
-          <p class="project-text">Same component, inside a two-column grid.</p>
-          <div class="links"><a href="#cards">Visit</a><a href="#cards">Source</a></div>
-        </article>
-      </div>
-      <div class="projects">
-        <article class="card project">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7 V12 L15.5 14"></path></svg>
-          <h3>Card</h3>
-          <p class="meta">Category</p>
-          <p class="project-text">Icon, title, meta, text and links.</p>
-          <div class="links"><a href="#cards">Visit</a><a href="#cards">Source</a></div>
-        </article>
-        <article class="card project">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6 C9 4 6 4 3 5 V18 C6 17 9 17 12 19 C15 17 18 17 21 18 V5 C18 4 15 4 12 6Z M12 6 V19"></path></svg>
-          <h3>Card</h3>
-          <p class="meta">Category</p>
-          <p class="project-text">Cards in a row share the same height, whatever their text.</p>
-          <div class="links"><a href="#cards">Visit</a><a href="#cards">Source</a></div>
-        </article>
-        <article class="card project">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 L3 12 L8 17"></path><path d="M16 7 L21 12 L16 17"></path></svg>
-          <h3>Card</h3>
-          <p class="meta">Category</p>
-          <p class="project-text">Three columns, then two, then one.</p>
-          <div class="links"><a href="#cards">Visit</a><a href="#cards">Source</a></div>
-        </article>
-      </div>
-    </div></section>
-
-    <section id="timeline"><div class="container">
-      <h2>Timeline</h2>
-      <p class="lead">Vertical swim lanes: read across to see what happened at the same time.</p>
+    <section id="path"><div class="container">
+      <h2 data-en="Path">Parcours</h2>
+      <p class="lead" data-en="My studies, my jobs, and what I did alongside them.">Mes études, mes postes, et ce que j’ai fait en parallèle.</p>
+      <!-- Swim lanes: one column per track, one row per key date -->
       <div class="lanes" tabindex="0">
-        <div class="lane lane-frame"><span>Context</span></div>
+        <div class="lane lane-frame"><span data-en="Context">Cadre</span></div>
         <div class="lane lane-delivery"><span>Delivery</span></div>
         <div class="lane lane-chain"><span>Blockchain</span></div>
-        <div class="lane lane-ai"><span>AI</span></div>
+        <div class="lane lane-ai"><span data-en="AI">IA</span></div>
         <span class="year y2003">2003</span>
         <span class="year y2008">2008</span>
         <span class="year y2012">2012</span>
@@ -373,27 +314,220 @@ main { overflow-x: clip; }
         <span class="year y2021">2021</span>
         <span class="year y2023">2023</span>
         <span class="year y2025">2025</span>
-        <span class="year today">Today</span>
-        <article class="period p-studies"><h3>Studies</h3><div class="period-details"><p class="period-date">2003 – 2008</p></div></article>
-        <article class="period p-esn"><h3>Company A</h3><div class="period-details"><p class="period-date">2008 – 2024</p></div></article>
-        <article class="period p-freelance"><h3>Freelance</h3><div class="period-details"><p class="period-date">since 2025</p></div></article>
-        <article class="period p-java"><h3>First steps</h3><div class="period-details"><p class="period-date">2003 – 2012</p><p>Blocks span their real duration, so overlapping periods read across.</p></div></article>
-        <article class="period p-design"><h3>Second step</h3><div class="period-details"><p class="period-date">2012 – 2021</p><p>Each lane has one pale tint. Text stays inside its block at every screen size.</p></div></article>
-        <article class="period p-lead"><h3>Current role</h3><div class="period-details"><p class="period-date">2021 – today</p><p>Ongoing periods run to the bottom of the lane.</p></div></article>
-        <article class="period p-chain"><h3>Side activity</h3><div class="period-details"><p class="period-date">2018 – today</p><p>Starts at its own year, in its own lane.</p></div></article>
-        <article class="period p-ai"><h3>Shorter activity</h3><div class="period-details"><p class="period-date">2023 – 2025</p><p>Ends before the bottom.</p></div></article>
+        <span class="year today" data-en="Today">Aujourd’hui</span>
+        <article class="period p-studies">
+          <h3 data-en="Studies">Études</h3>
+          <div class="period-details">
+            <p class="period-date">2003 – 2008</p>
+          </div>
+        </article>
+        <article class="period p-esn">
+          <h3 data-en="IT consulting">ESN</h3>
+          <div class="period-details">
+            <p class="period-date">2008 – 2024</p>
+          </div>
+        </article>
+        <article class="period p-freelance">
+          <h3>Freelance</h3>
+          <div class="period-details">
+            <p class="period-date" data-en="since 2025">depuis 2025</p>
+          </div>
+        </article>
+        <article class="period p-java">
+          <h3 data-en="Java foundations">Les bases Java</h3>
+          <div class="period-details">
+            <p class="period-date">2003 – 2012</p>
+            <p data-en="Two-year computing degree, engineering degree in computer science and statistics, then Java development.">DUT informatique, diplôme d’ingénieur en informatique et statistique, puis développement Java.</p>
+          </div>
+        </article>
+        <article class="period p-design">
+          <h3 data-en="Design, mobile and Scrum">Conception, mobile et Scrum</h3>
+          <div class="period-details">
+            <p class="period-date">2012 – 2021</p>
+            <p data-en="Technical project lead on Java work, then iOS and Android apps. After that: tokenisation, mobile payment, strong authentication and APIs. Scrum Master: team facilitation, Scrum and Kanban.">Chef de projet technique sur du Java, puis applications mobiles iOS et Android. Ensuite tokenisation, paiement mobile, authentification forte et APIs. Scrum Master : animation d’équipes, Scrum et Kanban.</p>
+          </div>
+        </article>
+        <article class="period p-lead">
+          <h3>Tech Lead</h3>
+          <div class="period-details">
+            <p class="period-date" data-en="2021 – today">2021 – aujourd’hui</p>
+            <p data-en="Technical lead missions: proofs of concept, industrialisation, architecture, quality, security, observability and delivery follow-up.">Missions de lead technique : proofs of concept, industrialisation, architecture, qualité, sécurité, observabilité et suivi de delivery.</p>
+          </div>
+        </article>
+        <article class="period p-chain">
+          <h3>Blockchain</h3>
+          <div class="period-details">
+            <p class="period-date" data-en="2018 – today">2018 – aujourd’hui</p>
+            <p data-en="Design and development of Web3 solutions and smart contracts, proofs of concept, team leadership, teaching and conference talks, technology watch and contribution to the blockchain ecosystem (Ethereum, Tezos, Sui, Avalanche).">Conception et développement de solutions Web3 et de smart contracts, réalisation de POC, pilotage d’équipes, enseignement et conférences, veille technologique et contribution à l’écosystème blockchain (Ethereum, Tezos, Sui, Avalanche).</p>
+          </div>
+        </article>
+        <article class="period p-ai">
+          <h3 data-en="AI">IA</h3>
+          <div class="period-details">
+            <p class="period-date" data-en="2023 – today">2023 – aujourd’hui</p>
+            <p data-en="RAG, GraphRAG, knowledge graphs and model comparisons.">RAG, GraphRAG, knowledge graphs et comparatifs de modèles.</p>
+          </div>
+        </article>
       </div>
+    </div></section>
+
+    <section id="talks" class="band"><div class="container split">
+      <div>
+        <h2 data-en="Talks">Conférences</h2>
+      <p class="lead" data-en="My public talks.">Mes interventions en public.</p>
+      </div>
+      <article class="talk">
+        <p class="meta" data-en="Cloud Nord · September 2022">Cloud Nord · septembre 2022</p>
+        <h3>Hello Wallet, Goodbye Password</h3>
+        <p data-en="Signing in on the web with a wallet and the blockchain, without a password.">S’authentifier sur le web avec un wallet et la blockchain, sans mot de passe.</p>
+        <a class="btn" href="https://www.youtube.com/watch?v=s3l0dD5UZQw" target="_blank" rel="noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5 L18 12 L7 19Z" fill="currentColor"></path></svg><span data-en="Watch the replay">Voir le replay</span></a>
+      </article>
+    </div></section>
+
+    <section id="projects"><div class="container">
+      <h2 data-en="Projects">Projets</h2>
+      <p class="lead" data-en="Live products, and projects to learn or try things out.">Des produits en ligne, et des projets pour apprendre ou tester.</p>
+      <div class="projects-main">
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="19" text-anchor="middle" font-size="19" fill="currentColor" stroke="none" font-weight="500">x²</text></svg>
+          <h3>TinyTwo</h3>
+          <p class="meta" data-en="macOS · free">macOS · gratuit</p>
+          <p class="project-text" data-en="The missing ² key on Mac. A shortcut, a palette near the caret, and more characters without changing keyboard layout.">La touche ² qui manque sur Mac. Un raccourci, une palette près du curseur, et d’autres caractères sans changer de disposition clavier.</p>
+          <ul class="tags"><li>Open source</li></ul>
+          <div class="links">
+            <a href="https://avysel.github.io/tinytwo/" target="_blank" rel="noreferrer" data-en="Visit the site">Voir le site</a>
+            <a href="https://github.com/avysel/tinytwo" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 H14 L19 8 V19 A2 2 0 0 1 17 21 H7 A2 2 0 0 1 5 19 V5 A2 2 0 0 1 7 3Z"></path><path d="M9 12 H15 M9 16 H13"></path></svg>
+          <h3>CV Twist</h3>
+          <p class="meta">Web · JSON Resume</p>
+          <p class="project-text" data-en="Build a CV for free: form or JSON, live preview, PDF export, no account.">Créer un CV gratuitement : formulaire ou JSON, aperçu en direct, export PDF, sans compte.</p>
+          <ul class="tags"><li>Open source</li></ul>
+          <div class="links">
+            <a href="https://cvtwist.com/" target="_blank" rel="noreferrer" data-en="Visit the site">Voir le site</a>
+            <a href="https://github.com/avysel/cvtwist" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </article>
+      </div>
+      <div class="projects">
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7 V12 L15.5 14"></path></svg>
+          <h3>Instampy</h3>
+          <p class="meta" data-en="SaaS · since 2025">SaaS · depuis 2025</p>
+          <p class="project-text" data-en="B2C digital timestamping and proof-of-existence SaaS. Delivered end to end, with a multi-chain blockchain architecture on Sui and Avalanche.">SaaS B2C d’horodatage numérique et de preuve d’antériorité. Produit livré de bout en bout, avec une architecture blockchain multi-chain sur Sui et Avalanche.</p>
+          <ul class="tags"><li class="tag-chain">Blockchain</li></ul>
+          <div class="links">
+            <a href="https://www.instampy.fr/" target="_blank" rel="noreferrer" data-en="Visit the site">Voir le site</a>
+          </div>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 C12 3 5.5 10 5.5 14.5 A6.5 6.5 0 0 0 18.5 14.5 C18.5 10 12 3 12 3Z"></path></svg>
+          <h3 data-en="Teztnets faucets">Faucets Teztnets</h3>
+          <p class="meta">Tezos · 2022</p>
+          <p class="project-text" data-en="The first one-click faucet for Tezos testnets. The project was later adopted as the official teztnets faucet.">Premier faucet one-click pour les testnets Tezos. Le projet a ensuite été intégré comme faucet officiel de teztnets.</p>
+          <ul class="tags"><li class="tag-chain">Blockchain</li></ul>
+          <div class="links">
+            <a href="https://teztnets.com/" target="_blank" rel="noreferrer" data-en="View teztnets">Voir teztnets</a>
+            <a href="https://forum.tezosagora.org/t/tezos-testnet-faucet/4452" target="_blank" rel="noreferrer">Forum</a>
+          </div>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12 L11 15 L20 5"></path><path d="M20 12 A8 8 0 1 1 14 4.5"></path></svg>
+          <h3>Tezocracy</h3>
+          <p class="meta">Tezos · 2023</p>
+          <p class="project-text" data-en="Online voting interface for Tezos bakers, with Ledger connection and governance period tracking.">Interface de vote en ligne pour les bakers Tezos, avec connexion Ledger et suivi des périodes de gouvernance.</p>
+          <ul class="tags"><li class="tag-chain">Blockchain</li><li>Open source</li></ul>
+          <div class="links">
+            <a href="https://tezocracy.xyz/" target="_blank" rel="noreferrer" data-en="Visit the site">Voir le site</a>
+            <a href="https://github.com/tezocracy/tezocracy.xyz" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"></circle><path d="M11.5 11.5 L20 3 M16 7 L19 10"></path></svg>
+          <h3>Keyblock</h3>
+          <p class="meta">PoC · INEAT</p>
+          <p class="project-text" data-en="Decentralised SSO: a wallet, Keycloak, and a session carried by a smart contract.">SSO décentralisé : un wallet, Keycloak, et une session portée par un smart contract.</p>
+          <ul class="tags"><li class="tag-chain">Blockchain</li><li>Open source</li></ul>
+          <div class="links">
+            <a href="https://github.com/ineat/keyblock" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6 C9 4 6 4 3 5 V18 C6 17 9 17 12 19 C15 17 18 17 21 18 V5 C18 4 15 4 12 6Z M12 6 V19"></path></svg>
+          <h3 data-en="Cain’s Jawbone">La Mâchoire de Caïn</h3>
+          <p class="meta" data-en="Since 2025">Depuis 2025</p>
+          <p class="project-text" data-en="An AI tool to help solve this puzzle book: entity extraction, RAG, GraphRAG and a knowledge graph.">Un outil IA pour aider à résoudre ce livre-énigme : extraction d’entités, RAG, GraphRAG et knowledge graph.</p>
+          <ul class="tags"><li class="tag-ai" data-en="AI">IA</li></ul>
+        </article>
+        <article class="card project">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V18 A2 2 0 0 1 18 20 H6 A2 2 0 0 1 4 18Z"></path><path d="M9 15 H15"></path></svg>
+          <h3>Homelab</h3>
+          <p class="meta">Self-hosted · LAN</p>
+          <p class="project-text" data-en="A Ubuntu mini PC running the day-to-day stack: Coolify to deploy apps, local AI with Ollama and Open WebUI, monitoring, offline content, and homemade HTTPS.">Un mini PC Ubuntu qui fait tourner le quotidien : Coolify pour déployer les apps, IA locale avec Ollama et Open WebUI, monitoring, contenus hors-ligne et HTTPS maison.</p>
+          <ul class="tags"><li class="tag-ai" data-en="AI">IA</li></ul>
+        </article>
+      </div>
+    </div></section>
+
+    <section id="languages" class="band"><div class="container split">
+      <h2 data-en="Languages">Langues</h2>
+      <ul class="langs">
+        <li><strong data-en="French">Français</strong> <span data-en="native">langue maternelle</span></li>
+        <li><strong data-en="English">Anglais</strong> <span data-en="fluent">courant</span></li>
+        <li><strong data-en="Chinese">Chinois</strong> <span data-en="Mandarin, level 26 on Duolingo, fine for ordering a coffee but business negotiations are best avoided">mandarin, niveau 26 sur Duolingo, ok pour commander un café mais négociations commerciales à éviter</span></li>
+      </ul>
+    </div></section>
+
+    <section id="contact"><div class="container contact">
+      <div>
+        <h2>Contact</h2>
+        <p class="lead"><span data-en="To talk tech or simply say hello.">Pour parler technique ou simplement dire bonjour.</span> <span data-en="LinkedIn is the easiest way to reach me. My public code is on GitHub.">Le plus simple est de passer par LinkedIn. Mon code public est sur GitHub.</span></p>
+      </div>
+      <div class="actions">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/alexandre-vanryssel-89a148b" target="_blank" rel="noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 11 L8 16"></path><path d="M8 8 L8 8.01"></path><path d="M12 16 L12 11"></path><path d="M12 13 C12 10 16 10 16 13 L16 16"></path></svg><span>LinkedIn</span></a>
+          <a class="btn" href="https://github.com/avysel" target="_blank" rel="noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a>
+        </div>
     </div></section>
   </main>
 
-  <footer class="site-footer"><div class="container bar"><span>Terracotta Design System</span><a href="#top">Back to top</a></div></footer>
-
+  <footer class="site-footer">
+    <div class="container bar">
+      <span>© 2026 Alexandre Vanryssel</span>
+      <a href="#top" data-en="Back to top">Retour en haut</a>
+    </div>
+  </footer>
   <script>
-    document.getElementById('theme').addEventListener('click', () => {
-      const root = document.documentElement;
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.querySelectorAll('.hex').forEach((el) => { el.textContent = el.dataset[root.dataset.theme]; });
-    });
+// Light/dark theme and FR/EN language. French lives in the HTML,
+// English in the data-en (text) and data-en-label (aria-label) attributes.
+const root = document.documentElement;
+
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch { /* storage unavailable */ } },
+};
+
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  store.set('theme', theme);
+}
+
+const texts = [...document.querySelectorAll('[data-en]')].map((el) => ({ el, fr: el.textContent, en: el.dataset.en }));
+const labels = [...document.querySelectorAll('[data-en-label]')].map((el) => ({ el, fr: el.getAttribute('aria-label'), en: el.dataset.enLabel }));
+
+function setLang(lang) {
+  root.lang = lang;
+  texts.forEach((t) => { t.el.textContent = t[lang]; });
+  labels.forEach((l) => l.el.setAttribute('aria-label', l[lang]));
+  store.set('lang', lang);
+}
+
+document.getElementById('theme').addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+document.getElementById('lang').addEventListener('click', () => setLang(root.lang === 'fr' ? 'en' : 'fr'));
+
+if (store.get('theme') === 'dark') setTheme('dark');
+if (store.get('lang') === 'en') setLang('en');
   </script>
 </body>
 </html>

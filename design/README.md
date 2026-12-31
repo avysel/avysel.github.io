@@ -123,6 +123,27 @@ Un design system vibrant qui combine les couleurs énergiques du Neo Brutalist (
 
 ---
 
+### [Keycap](./keycap/index-keycap.html)
+
+**Style page Mac native, touches de clavier**
+
+Le design de la page TinyTwo : polices système Apple, en-tête qui imite la barre de menus de macOS, boutons en pilule, cartes blanches sur gris clair et raccourcis dessinés comme des touches de clavier. Un seul accent bleu, mode clair et sombre selon le système, sans Bootstrap.
+
+**Caractéristiques** : Look Mac natif, boutons en pilule, touches `kbd`, accent bleu, mode sombre automatique
+
+**Vignette** :
+```
+┌─────────────────────────┐
+│  KEYCAP        ⌃⌥⌘  [2] │
+│  ┌─────┐  ┌─────┐       │
+│  │ ⌃⌥⌘2│  │ ⌃⌥⌘ │       │
+│  └▔▔▔▔▔┘  └▔▔▔▔▔┘       │
+│  (  Download for Mac  ) │
+└─────────────────────────┘
+```
+
+---
+
 ### [Neo Brutalist](./neobrutalist/index-neobrutalist.html)
 
 **Style brutalist pur avec couleurs vibrantes**
@@ -253,6 +274,7 @@ Tous les design systems utilisent des variables CSS (`:root`) pour faciliter la 
 | **Brutal Prism** | Sombre | Géométriques | Tech (sombre) | Sites tech audacieux |
 | **Classique Bleu** | Clair + sombre | Arrondies | Bleu et gris | Sites personnels sobres |
 | **Coral Prism** | Clair | Arrondies | Vibrantes | Projets créatifs |
+| **Keycap** | Clair + sombre (système) | Arrondies | Bleu Apple et gris | Pages d'apps Mac |
 | **Neo Brutalist** | Clair | Géométriques | Vibrantes | Identité visuelle audacieuse |
 | **Nexus Prism** | Sombre | Arrondies | Tech (sombre) | Sites professionnels modernes |
 | **Resume Pro** | Clair | Arrondies | Professionnel | CV et résumés |
